@@ -194,12 +194,12 @@
                         <thead class="bg-slate-50/80 text-xs font-bold text-slate-500 uppercase tracking-wider">
                             <tr>
                                 <th scope="col" class="px-4 py-3">Participant</th>
-                                <th scope="col" class="px-3 py-3">🥇 1st</th>
-                                <th scope="col" class="px-3 py-3">🥈 2nd</th>
-                                <th scope="col" class="px-3 py-3">🥉 3rd</th>
-                                <th scope="col" class="px-3 py-3">4th</th>
-                                <th scope="col" class="px-3 py-3">5th</th>
-                                <th scope="col" class="px-3 py-3">6th</th>
+                                <th scope="col" class="px-3 py-3"><span class="inline-flex px-2 py-1 rounded-md bg-rose-600 text-white">#1 1st</span></th>
+                                <th scope="col" class="px-3 py-3"><span class="inline-flex px-2 py-1 rounded-md bg-rose-600 text-white">#2 2nd</span></th>
+                                <th scope="col" class="px-3 py-3"><span class="inline-flex px-2 py-1 rounded-md bg-rose-600 text-white">#3 3rd</span></th>
+                                <th scope="col" class="px-3 py-3"><span class="inline-flex px-2 py-1 rounded-md bg-rose-600 text-white">#4 4th</span></th>
+                                <th scope="col" class="px-3 py-3"><span class="inline-flex px-2 py-1 rounded-md bg-rose-600 text-white">#5 5th</span></th>
+                                <th scope="col" class="px-3 py-3"><span class="inline-flex px-2 py-1 rounded-md bg-rose-600 text-white">#6 6th</span></th>
                                 <th scope="col" class="px-3 py-3 text-center">Regular</th>
                                 <th scope="col" class="px-3 py-3 text-center">Bonus</th>
                                 <th scope="col" class="px-4 py-3 text-center font-extrabold text-sky-700 bg-sky-50/50">Total Pts</th>
@@ -218,6 +218,9 @@
                                     @foreach(collect($forecast->final_data->results)->slice($slices[0], $slices[1])->toArray() as $index => $athlete)
                                         <td class="px-3 py-3 whitespace-nowrap align-top">
                                             <div class="flex flex-col">
+                                                <span class="inline-flex self-start px-1.5 py-0.5 mb-1 rounded bg-rose-600 text-white text-[10px] font-black">
+                                                    #{{ $slices[0] + $index + 1 }}
+                                                </span>
                                                 <div class="flex items-center gap-1.5 font-bold h-5">
                                                     @if($athlete->flagUrl)
                                                         <img src="{{ $athlete->flagUrl }}" class="h-3 rounded-xs inline-block">
@@ -276,6 +279,7 @@
                                                         <x-cards.athlete-result-data
                                                             :eventCompetionResult="$isTeamDiscipline ? null : $forecast->competition->results->where('athlete_id', $athlete->id)->first()"
                                                             :showBadgeTitles="false"
+                                                            :predictedPlace="$index + 1"
                                                         ></x-cards.athlete-result-data>
                                                     </div>
 

@@ -9,6 +9,11 @@
     $isPlace1 = ($index === 0);
     $isPlace2 = ($index === 1);
     $isPlace3 = ($index === 2);
+
+    $exactPlaceMatch = $forecast->isCompleted()
+        && $athlete->name
+        && isset($forecast->final_data->results[$index])
+        && (string)$forecast->final_data->results[$index]->tempId === (string)$athlete->tempId;
     
     $podiumClass = match(true) {
         $isNotInStartList => 'border-rose-400 ring-2 ring-rose-500/50 bg-gradient-to-b from-rose-50/70 via-white to-white shadow-md',
@@ -19,10 +24,10 @@
     };
 
     $badgeClass = match($index) {
-        0 => 'bg-gradient-to-r from-amber-500 to-yellow-500 text-white shadow-xs',
-        1 => 'bg-gradient-to-r from-slate-400 to-slate-500 text-white shadow-xs',
-        2 => 'bg-gradient-to-r from-amber-700 to-amber-600 text-white shadow-xs',
-        default => 'bg-slate-100 text-slate-700 font-semibold',
+        0 => $exactPlaceMatch ? 'bg-rose-600 text-white shadow-xs' : 'bg-gradient-to-r from-amber-500 to-yellow-500 text-white shadow-xs',
+        1 => $exactPlaceMatch ? 'bg-rose-600 text-white shadow-xs' : 'bg-gradient-to-r from-slate-400 to-slate-500 text-white shadow-xs',
+        2 => $exactPlaceMatch ? 'bg-rose-600 text-white shadow-xs' : 'bg-gradient-to-r from-amber-700 to-amber-600 text-white shadow-xs',
+        default => $exactPlaceMatch ? 'bg-rose-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 font-semibold',
     };
 
     $placeTitles = [
